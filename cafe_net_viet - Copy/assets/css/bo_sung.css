@@ -1,0 +1,86 @@
+/* css bo sung cho style.css: toast, in hoa don, bao cao theo ky, phan trang */
+
+a.btn, a.cat-btn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+
+/* nut dang link + form nam trong o bang */
+.link-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0 4px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    color: #15382b;
+    cursor: pointer;
+    text-decoration: underline;
+}
+.link-btn:hover { color: #0b2219; }
+.link-btn.danger { color: #b91c1c; }
+.inline-form { display: inline; margin: 0; }
+
+/* toast goc phai */
+#toast_box {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 340px;
+}
+.toast {
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    transition: opacity 0.4s, transform 0.4s;
+}
+.toast-ok { background: #15382b; color: #fff; }
+.toast-error { background: #b91c1c; color: #fff; }
+.toast.hide { opacity: 0; transform: translateY(8px); }
+
+/* bao cao: 4 the kpi + chon ky ngay/thang/nam */
+.kpi-grid.kpi-grid-4 { grid-template-columns: repeat(4, 1fr); }
+.seg { display: flex; border: 1px solid #d1d5db; border-radius: 8px; overflow: hidden; background: #fff; }
+.seg-btn {
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #4b5563;
+    text-decoration: none;
+}
+.seg-btn.active { background: #15382b; color: #fff; }
+
+/* phan trang lich su don */
+.pager-bar {
+    padding: 14px 20px;
+    font-size: 13px;
+    color: #6b7280;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #e5e7eb;
+}
+
+/* hoa don */
+.invoice-sheet { max-width: 420px; margin: 0 auto; }
+
+@media (max-width: 900px) {
+    .kpi-grid.kpi-grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* in hoa don: chi giu to hoa don */
+@media print {
+    .sidebar, .top-bar, .no-print, #toast_box, .alert { display: none !important; }
+    body { background: #fff !important; }
+    .main-wrapper { margin: 0 !important; padding: 0 !important; height: auto !important; overflow: visible !important; }
+    .card { box-shadow: none !important; border: none !important; }
+    .invoice-sheet { max-width: 100%; }
+}
+
+/* nut loc danh muc dang the a thi giu mau chu giong the button */
+a.cat-btn { color: #4b5563; }
+a.cat-btn.active { color: #fff; }
